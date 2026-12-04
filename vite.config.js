@@ -21,7 +21,7 @@ export default defineConfig({
         port: 5173,
         strictPort: true,
         hmr: {
-            host: 'localhost:8000',
+            host: 'localhost',
         },
         watch: {
             ignored: ['**/storage/framework/views/**'],

@@ -3,7 +3,10 @@ services:
     image: cgr.dev/chainguard/nginx
     restart: unless-stopped
     depends_on:
-      - app
+      app:
+        condition: service_started
+      node:
+        condition: service_healthy   # só abre a porta 8000 depois que o Vite responde
     ports:
       - 8000:80
     volumes:
@@ -15,7 +18,8 @@ services:
     restart: unless-stopped
     user: "789401116:789400513"
     depends_on:
-      - mysql
+      mysql:
+        condition: service_healthy
     working_dir: /app
     command: ["php-fpm", "-F"]
     volumes:
@@ -23,16 +27,24 @@ services:
 
   node:
     image: node:22
+    restart: unless-stopped
+    init: true
     working_dir: /app
     user: "789401116:789400513"
     environment:
       HOME: /tmp
-    command: sh -c "npm install && npm run dev"
+    command: sh -c "rm -f public/hot && npm install && npm run dev"
     ports:
       - 5173:5173
     volumes:
       - .:/app
-      
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:5173/@vite/client').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 5s
+      timeout: 3s
+      retries: 120        # tolera o primeiro npm install demorado
+      start_period: 10s
+
   mysql:
     image: mysql:8.4
     restart: unless-stopped
@@ -45,6 +57,11 @@ services:
       - 3306:3306
     volumes:
       - db-data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
 
 volumes:
   db-data:
