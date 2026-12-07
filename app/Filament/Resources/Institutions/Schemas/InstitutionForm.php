@@ -3,6 +3,7 @@
 namespace App\Filament\Resources\Institutions\Schemas;
 
 use Filament\Forms\Components\TextInput;
+use Filament\Forms\Components\Select;
 use Filament\Forms\Components\Toggle;
 use Filament\Schemas\Schema;
 
@@ -12,8 +13,8 @@ class InstitutionForm
     {
         return $schema
             ->components([
-                TextInput::make('parent_id')
-                    ->numeric(),
+                Select::make('parent_id')
+                    ->relationship('parent', 'name'),
                 TextInput::make('name')
                     ->required(),
                 TextInput::make('type')

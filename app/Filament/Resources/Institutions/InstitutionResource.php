@@ -20,6 +20,10 @@ class InstitutionResource extends Resource
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedRectangleStack;
 
+    protected static ?string $modelLabel = 'Instituição';
+
+    protected static ?string $pluralModelLabel = 'Instituições';
+
     public static function form(Schema $schema): Schema
     {
         return InstitutionForm::configure($schema);
