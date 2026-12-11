@@ -21,5 +21,20 @@ class DatabaseSeeder extends Seeder
             'name' => 'Admin',
             'email' => 'admin@example.com',
         ]);
+
+        User::factory()->create([
+            'name' => 'Coord EPAV',
+            'email' => 'epav@example.com',
+        ]);
+
+        User::factory()->create([
+            'name' => 'Coord EPD',
+            'email' => 'epd@example.com',
+        ]);
+
+        User::factory()->create([
+            'name' => 'Coord EPM',
+            'email' => 'emp@example.com',
+        ]);
     }
 }

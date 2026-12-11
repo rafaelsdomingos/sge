@@ -22,6 +22,10 @@ class ProgramResource extends Resource
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedRectangleStack;
 
+    protected static ?string $modelLabel = 'Ação formativa';
+
+    protected static ?string $pluralModelLabel = 'Ações formativas';
+
     public static function form(Schema $schema): Schema
     {
         return ProgramForm::configure($schema);

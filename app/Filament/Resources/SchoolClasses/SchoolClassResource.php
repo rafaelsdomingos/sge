@@ -22,6 +22,10 @@ class SchoolClassResource extends Resource
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedRectangleStack;
 
+    protected static ?string $modelLabel = 'Turma';
+
+    protected static ?string $pluralModelLabel = 'Turmas';
+
     public static function form(Schema $schema): Schema
     {
         return SchoolClassForm::configure($schema);
